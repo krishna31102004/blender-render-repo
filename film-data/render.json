@@ -1,1 +1,1 @@
-{"wide": 960, "samples": 32, "every": 2, "take": 2, "shots": ["lines", "spine", "wheel", "above", "hole", "door", "crest"]}
+{"wide": 960, "samples": 32, "every": 2, "take": 3, "shots": ["lines", "spine", "wheel", "above", "face", "door", "crest", "out"]}
