@@ -50,7 +50,8 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -qq -y ffmpeg > /dev/null
           for s in raw/*/; do n=$(basename $s); ls $s*.png | xargs -P 4 -n 6 uv run -q --no-project --with numpy --with scipy --with pillow python apps/team/cinema/finish.py done/$n; done
-          python3 apps/team/cinema/cut.py done film.mp4 --song film-data/song.mp3
+          uv run -q --no-project --with numpy --with scipy python apps/team/cinema/mix.py apps/team/public/sound mix.wav
+          python3 apps/team/cinema/cut.py done film.mp4 --song mix.wav
       - uses: actions/upload-artifact@v4
         with:
           name: film
