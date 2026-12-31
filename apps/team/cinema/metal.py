@@ -128,14 +128,18 @@ def gold(bore, unit, part="body"):
     brushed = g.mix(ahead, swept, rings.outputs[0])
     edge_normal = g.rounded(0.011)
     worn = g.edges(edge_normal)
+    # An engraved patch keeps its own edges: that rounding is wider than the lines of the crest.
+    own = g.written("patch")
+    worn = g.math("MULTIPLY", worn, g.math("SUBTRACT", 1.0, own))
+    edge_normal = g.mix(own, edge_normal, g.nodes.new("ShaderNodeNewGeometry").outputs["Normal"])
 
     tone = g.math("ADD", g.math("MULTIPLY", stain, 0.7), g.math("MULTIPLY", brushed, 0.3))
-    colour = g.mix(g.between(tone, 0.36, 0.64, 0, 1), (0.80, 0.505, 0.18), (1.0, 0.72, 0.315))
-    rough = g.math("ADD", g.math("MULTIPLY", brushed, 0.35), g.math("MULTIPLY", cloud, 0.65))
+    colour = g.mix(g.between(tone, 0.3, 0.7, 0, 1), (0.88, 0.58, 0.22), (1.0, 0.72, 0.315))
+    rough = g.math("ADD", g.math("MULTIPLY", brushed, 0.7), g.math("MULTIPLY", cloud, 0.3))
     rough = g.between(rough, 0.3, 0.7, 0.29 + dull, 0.17 + dull)
     # Where hands lift it, where cloths went: patches with a cause and an end, seen only in the light.
-    smear = g.between(g.noise(0.3, (0.7, 1.7, 1.7), detail=6, warp=2.2), 0.56, 0.7, 0, 1)
-    rough = g.math("ADD", rough, g.math("MULTIPLY", smear, 0.08))
+    smear = g.between(g.noise(0.12, (0.12, 1.5, 1.5), detail=4, warp=0.3), 0.56, 0.72, 0, 1)
+    rough = g.math("ADD", rough, g.math("MULTIPLY", smear, 0.045))
     # A few long scratches, crowded in patches. The hair-fine ones are only roughness at this size.
     scratch = 0.0
     for angle, seed in ((0.18, 3.1), (-0.5, 17.7)):
@@ -148,7 +152,7 @@ def gold(bore, unit, part="body"):
         scratch = g.math("MAXIMUM", scratch, g.between(one.outputs[0], 0.8, 0.815, 0, 0.7))
     scratch = g.math("MULTIPLY", scratch, g.between(g.noise(0.6, detail=2), 0.55, 0.63, 0, 1))
     # Dirt stays in the hollows and is wiped off the edges.
-    dirt = g.between(g.noise(0.06, detail=6), 0.64, 0.84, 0, 0.14)
+    dirt = g.between(g.noise(0.06, detail=6), 0.68, 0.88, 0, 0.10)
 
     wall, sunk = g.written("wall"), g.written("sunk")
     # The floor of a cut keeps the tool's marks and the dirt; its walls are bright from the tool.
@@ -217,7 +221,7 @@ def tyre(word: str, ratio: float, centre: tuple[float, float], unit: float):
     grain = r.noise(0.0045, detail=4)
     ring = r.math("SINE", r.math("DIVIDE", far, unit * 0.055))
     dust = r.between(r.noise(0.14, detail=6), 0.48, 0.75, 0, 0.4)
-    colour = r.mix(dust, (0.011, 0.011, 0.012), (0.04, 0.037, 0.033))
+    colour = r.mix(dust, (0.008, 0.008, 0.009), (0.028, 0.026, 0.023))
     colour = r.mix(letters, colour, (0.05, 0.048, 0.045))
     colour = r.mix(cover, colour, (0.05, 0.05, 0.053))
     rough = r.mix(letters, r.between(grain, 0.3, 0.7, 0.52, 0.78), 0.42)
@@ -231,7 +235,8 @@ def tyre(word: str, ratio: float, centre: tuple[float, float], unit: float):
         Roughness=rough,
         Normal=normal,
         Metallic=r.math("MULTIPLY", cover, 0.8),
-        Sheen_Weight=0.04,
+        Sheen_Weight=0.02,
+        Specular_IOR_Level=r.mix(cover, 0.28, 0.5),
     )
 
 
@@ -271,7 +276,7 @@ def floor(outside=False):
     stone, sand = f.noise(0.16, detail=8), f.noise(0.018, detail=4)
     # Water lies in the low places, so its shape is round and quiet, not a coast.
     low = f.noise(7.0, (0.45, 1.3, 1), detail=3) if outside else f.noise(1.5, (0.8, 1.2, 1), detail=1.2)
-    water = f.between(f.math("ADD", low, f.math("MULTIPLY", stone, 0.05)), *((0.56, 0.66) if outside else (0.515, 0.56)), 0, 1)
+    water = f.between(f.math("ADD", low, f.math("MULTIPLY", stone, 0.05)), *((0.51, 0.60) if outside else (0.515, 0.56)), 0, 1)
     damp = f.between(low, 0.44, 0.53, 0, 1)
     cell = f.node(
         "TexVoronoi",

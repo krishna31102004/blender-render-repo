@@ -1,1 +1,1 @@
-{"wide": 960, "samples": 32, "every": 2, "take": 4, "shots": ["flashes", "lines", "spine", "wheel", "above", "face", "door", "crest", "box", "out", "stadium"]}
+{"wide": 960, "samples": 16, "every": 1, "take": 5, "shots": ["flashes", "lines", "spine", "wheel", "above", "face", "door", "crest", "half", "halo", "flank", "hero", "stadium", "stop"]}
