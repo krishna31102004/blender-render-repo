@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: render
+  group: render-${{ github.run_id }}  # film A and film B may wait in one line; stop an old take by hand
   cancel-in-progress: true
 jobs:
   share:
@@ -50,7 +50,9 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -qq -y ffmpeg > /dev/null
           for s in raw/*/; do n=$(basename $s); ls $s*.png | xargs -P 4 -n 6 uv run -q --no-project --with numpy --with scipy --with pillow python apps/team/cinema/finish.py done/$n; done
-          uv run -q --no-project --with numpy --with scipy python apps/team/cinema/mix.py apps/team/public/sound mix.wav
+          export FILM=$(python3 -c "import json;print(json.load(open('film-data/render.json')).get('film','a'))")
+          [ $FILM = b ] && mix=mix_b || mix=mix
+          uv run -q --no-project --with numpy --with scipy python apps/team/cinema/$mix.py apps/team/public/sound mix.wav
           python3 apps/team/cinema/cut.py done film.mp4 --song mix.wav
       - uses: actions/upload-artifact@v4
         with:
