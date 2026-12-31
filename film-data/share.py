@@ -17,7 +17,10 @@ import cut  # noqa: E402
 machine, machines, out = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
 job = json.loads((HERE / "render.json").read_text())
 spans = cut.spans()
-frames = [(s, spans[s][1], i) for s in job["shots"] for i in range(0, spans[s][1], job["every"])]
+if job.get("stills"):  # single pictures: [["crest", 54], ...], counted from 1 as in the script
+    frames = [(s, spans[s][1], i - 1) for s, i in job["stills"]]
+else:
+    frames = [(s, spans[s][1], i) for s in job["shots"] for i in range(0, spans[s][1], job["every"])]
 failed = 0
 for shot, count, i in frames[machine::machines]:
     one = [str(CINEMA / "shoot.py"), str(HERE / "car.npz"), str(HERE), out, shot]
