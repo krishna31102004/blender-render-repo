@@ -1,0 +1,205 @@
+{
+ "items": [
+  {
+   "id": "asphalt_01",
+   "kind": "pbr",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/asphalt_01",
+   "licence": "CC0 1.0",
+   "size_m": 2.08,
+   "resolution": [
+    2048,
+    2048
+   ],
+   "files": {
+    "color": "pbr/asphalt_01/color.jpg",
+    "disp": "pbr/asphalt_01/disp.jpg"
+   }
+  },
+  {
+   "id": "worn_asphalt",
+   "kind": "pbr",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/worn_asphalt",
+   "licence": "CC0 1.0",
+   "size_m": 2.0,
+   "resolution": [
+    2048,
+    2048
+   ],
+   "files": {
+    "color": "pbr/worn_asphalt/color.jpg",
+    "disp": "pbr/worn_asphalt/disp.jpg"
+   }
+  },
+  {
+   "id": "acg_ground037",
+   "kind": "pbr",
+   "source": "ambientCG",
+   "url": "https://ambientcg.com/a/Ground037",
+   "licence": "CC0 1.0",
+   "size_m": 2.1,
+   "resolution": [
+    2048,
+    2048
+   ],
+   "files": {
+    "color": "pbr/acg_ground037/color.jpg",
+    "disp": "pbr/acg_ground037/disp.jpg"
+   }
+  },
+  {
+   "id": "brown_mud_02",
+   "kind": "pbr",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/brown_mud_02",
+   "licence": "CC0 1.0",
+   "size_m": 1.3,
+   "resolution": [
+    2048,
+    2048
+   ],
+   "files": {
+    "color": "pbr/brown_mud_02/color.jpg",
+    "disp": "pbr/brown_mud_02/disp.jpg"
+   }
+  },
+  {
+   "id": "brown_mud_dry",
+   "kind": "pbr",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/brown_mud_dry",
+   "licence": "CC0 1.0",
+   "size_m": 1.3,
+   "resolution": [
+    2048,
+    2048
+   ],
+   "files": {
+    "color": "pbr/brown_mud_dry/color.jpg",
+    "disp": "pbr/brown_mud_dry/disp.jpg"
+   }
+  },
+  {
+   "id": "dirt_floor",
+   "kind": "pbr",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/dirt_floor",
+   "licence": "CC0 1.0",
+   "size_m": 2.07,
+   "resolution": [
+    2048,
+    2048
+   ],
+   "files": {
+    "color": "pbr/dirt_floor/color.jpg",
+    "disp": "pbr/dirt_floor/disp.jpg"
+   }
+  },
+  {
+   "id": "forrest_ground_01",
+   "kind": "pbr",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/forrest_ground_01",
+   "licence": "CC0 1.0",
+   "size_m": 2.0,
+   "resolution": [
+    2048,
+    2048
+   ],
+   "files": {
+    "color": "pbr/forrest_ground_01/color.jpg",
+    "disp": "pbr/forrest_ground_01/disp.jpg"
+   }
+  },
+  {
+   "id": "gravel_floor_02",
+   "kind": "pbr",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/gravel_floor_02",
+   "licence": "CC0 1.0",
+   "size_m": 2.0,
+   "resolution": [
+    2048,
+    2048
+   ],
+   "files": {
+    "color": "pbr/gravel_floor_02/color.jpg",
+    "disp": "pbr/gravel_floor_02/disp.jpg"
+   }
+  },
+  {
+   "id": "sandy_gravel",
+   "kind": "pbr",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/sandy_gravel",
+   "licence": "CC0 1.0",
+   "size_m": 2.1,
+   "resolution": [
+    2048,
+    2048
+   ],
+   "files": {
+    "color": "pbr/sandy_gravel/color.jpg",
+    "disp": "pbr/sandy_gravel/disp.jpg"
+   }
+  },
+  {
+   "id": "road_damaged",
+   "kind": "pbr",
+   "source": "Poly Haven CC0",
+   "url": "https://polyhaven.com/a/asphalt_01",
+   "licence": "CC0 1.0",
+   "size_m": 2.200000047683716,
+   "resolution": [
+    2048,
+    2048
+   ],
+   "files": {
+    "color": "pbr/road_damaged/color.jpg",
+    "rough": "pbr/road_damaged/rough.jpg",
+    "normal": "pbr/road_damaged/normal.jpg",
+    "disp": "pbr/road_damaged/disp.jpg"
+   },
+   "desc": "road_damaged"
+  },
+  {
+   "id": "bitumen",
+   "kind": "pbr",
+   "source": "Poly Haven CC0",
+   "url": "https://polyhaven.com/a/asphalt_01",
+   "licence": "CC0 1.0",
+   "size_m": 19.999996185302734,
+   "resolution": [
+    2048,
+    2048
+   ],
+   "files": {
+    "color": "pbr/bitumen/color.jpg",
+    "rough": "pbr/bitumen/rough.jpg",
+    "normal": "pbr/bitumen/normal.jpg",
+    "disp": "pbr/bitumen/disp.jpg"
+   },
+   "desc": "bitumen"
+  },
+  {
+   "id": "acg_asphalt031",
+   "kind": "pbr",
+   "source": "ambientCG CC0",
+   "url": "https://polyhaven.com/a/asphalt_01",
+   "licence": "CC0 1.0",
+   "size_m": 1.5,
+   "resolution": [
+    2048,
+    2048
+   ],
+   "files": {
+    "color": "pbr/acg_asphalt031/color.jpg",
+    "rough": "pbr/acg_asphalt031/rough.jpg",
+    "normal": "pbr/acg_asphalt031/normal.jpg",
+    "disp": "pbr/acg_asphalt031/disp.jpg"
+   },
+   "desc": "acg_asphalt031"
+  }
+ ]
+}
