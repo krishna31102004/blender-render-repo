@@ -183,6 +183,25 @@
    "desc": "bitumen"
   },
   {
+   "id": "concrete_wall_006",
+   "kind": "pbr",
+   "source": "Poly Haven CC0",
+   "url": "https://polyhaven.com/a/asphalt_01",
+   "licence": "CC0 1.0",
+   "size_m": 2.0,
+   "resolution": [
+    2048,
+    2048
+   ],
+   "files": {
+    "color": "pbr/concrete_wall_006/color.jpg",
+    "rough": "pbr/concrete_wall_006/rough.jpg",
+    "normal": "pbr/concrete_wall_006/normal.jpg",
+    "disp": "pbr/concrete_wall_006/disp.jpg"
+   },
+   "desc": "concrete_wall_006"
+  },
+  {
    "id": "acg_asphalt031",
    "kind": "pbr",
    "source": "ambientCG CC0",
@@ -200,6 +219,26 @@
     "disp": "pbr/acg_asphalt031/disp.jpg"
    },
    "desc": "acg_asphalt031"
+  },
+  {
+   "id": "acg_corrugatedsteel005",
+   "kind": "pbr",
+   "source": "ambientCG CC0",
+   "url": "https://polyhaven.com/a/asphalt_01",
+   "licence": "CC0 1.0",
+   "size_m": 1.5,
+   "resolution": [
+    2048,
+    2048
+   ],
+   "files": {
+    "color": "pbr/acg_corrugatedsteel005/color.jpg",
+    "rough": "pbr/acg_corrugatedsteel005/rough.jpg",
+    "normal": "pbr/acg_corrugatedsteel005/normal.jpg",
+    "disp": "pbr/acg_corrugatedsteel005/disp.jpg",
+    "metal": "pbr/acg_corrugatedsteel005/metal.jpg"
+   },
+   "desc": "acg_corrugatedsteel005"
   }
  ]
 }

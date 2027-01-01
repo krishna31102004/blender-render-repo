@@ -25,8 +25,8 @@ from kit import SCALE, plain
 from mathutils import Matrix, Vector
 from take import lamp
 
-SHOTS = ("race_a", "race_b", "race_c", "race_d", "race_e", "race_f", "race_g", "race_h", "race_i", "race_j")
-SHUTTER = {"race_e": 0.75, "race_c": 0.6, "race_b": 0.6, "race_f": 0.6, "race_g": 0.6, "race_i": 0.6, "race_j": 0.4}
+SHOTS = ("race_0", "race_a", "race_b", "race_c", "race_d", "race_e", "race_f", "race_g", "race_h", "race_i", "race_j")
+SHUTTER = {"race_e": 0.75, "race_c": 0.6, "race_b": 0.6, "race_f": 0.6, "race_g": 0.6, "race_i": 0.6, "race_j": 0.4, "race_d": 0.22}
 MIDDLE = Matrix.Translation((-1.3475, 0, 0))
 
 
@@ -169,6 +169,12 @@ def eye(shot: str, f: float):
         where, look = way @ (Vector(at) * SCALE), way @ ((Vector(aim) + tremble(second, len(shot), loose * strong)) * SCALE)
         sharp = way @ (Vector((-40, -45, 14) if shot == "race_e" else aim) * SCALE)
         return where / SCALE, look / SCALE, lens, stop, sharp / SCALE
+    if shot == "race_0":  # where the lens of `tunnel.py` stands, to the millimetre: the same car in the same place of the picture
+        import tunnel
+
+        where, look, lens, stop, sharp = tunnel.eye("rage", f + 40)
+        way = stand(shot, 0, f, leaning=False)
+        return *(way @ (Vector(p) * SCALE) / SCALE for p in (where, look)), lens, stop, way @ (Vector(sharp) * SCALE) / SCALE
     if shot == "race_a":  # on the ground behind it, and it goes
         way = stand(shot, 0, 0, leaning=False)
         where = way @ (Vector((196, -25, 7)) * SCALE)
@@ -183,7 +189,7 @@ def eye(shot: str, f: float):
         home = here.place((post[0] + 150, post[1] - 40, post[2] + 78))
         sway = 1.2 * Vector([float(drive3.hum(second, 430 + k, 0.22)) for k in range(3)])
         look = car_ + 0.55 * Vector([float(drive3.hum(second, 440 + k, 0.8)) for k in range(3)])
-        return (home + sway) / SCALE, look / SCALE, 190, 5.6, look / SCALE
+        return (home + sway) / SCALE, look / SCALE, 290, 5.6, look / SCALE
     if shot == "race_g":  # a second car beside it, close over the ground
         drift = Vector([float(drive3.hum(second, 450 + k, 0.7)) for k in range(3)])
         calm = stand(shot, 0, f, leaning=False)
@@ -400,7 +406,7 @@ def build(shot: str, f: float) -> None:
     if shot == "race_d":
         winged(f)
     gold_light(shot, f, sun)
-    dusk.haze(sun, thick=0.00025 if shot == "race_d" else 0.0009, most=0.9)
+    dusk.haze(sun, thick=0.00010 if shot == "race_d" else 0.0009, most=0.9)
     take.BESIDE |= {"sun": np.array(sun), "lights": np.array([[*(stand(shot, k, f) @ (Vector((158, 0, 33)) * SCALE)), blinks(k, f, shot)] for k in drive3.cars(shot)[1:]] or np.zeros((0, 4)))}
 
 
@@ -428,5 +434,5 @@ def gold_light(shot: str, f: float, sun: Vector) -> None:
 
 
 if __name__ == "__main__":
-    land.FOLDER[0] = land.tarmac.LIBRARY[0] = Path(sys.argv[1]).resolve().parent
+    land.FOLDER[0] = Path(sys.argv[1]).resolve().parent
     take.run(build, eye, moves, lambda shot: SHUTTER.get(shot, 0.5), lambda shot: 0.0)

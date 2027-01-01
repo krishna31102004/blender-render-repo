@@ -24,6 +24,7 @@ from scipy.interpolate import PchipInterpolator
 # Height, compass direction, strength, colour: the sun goes down during the film (F3 of the build book).
 SUNS = {
     "day": (6.0, 301, 3.6, (1.00, 0.64, 0.34)),
+    "race_d": (6.0, 301, 1.1, (1.00, 0.76, 0.54)),  # from above the sun only draws shadows; the sky colours the road
     "race_e": (4.5, 303, 3.2, (1.00, 0.59, 0.28)),
     "race_f": (3.5, 305, 2.9, (1.00, 0.55, 0.24)),
     "race_g": (3.5, 305, 2.9, (1.00, 0.55, 0.24)),
@@ -310,6 +311,9 @@ def out(f: float) -> None:
     haze(sun, 0.0004)
     take.BESIDE["sun"] = np.array(sun)
     take.lamp((-420, -60, 60), (-60, 0, 16), (120, 220), 2.4, (1.0, 0.72, 0.42), only=True)
+    for side in (-1, 1):  # the wet ground throws the evening up at its belly and flanks; only the gold knows of it
+        take.lamp((20 + rolled(f) * -0.0, 190 * side, 6), (-60, 0, 14), (420, 60), 5.0, (1.0, 0.74, 0.44), only=True)
+    take.lamp((230, 0, 130), (-120, 0, 24), (260, 120), 2.6, (0.66, 0.80, 1.0), only=True)
 
 
 def steam_drain(f: float) -> None:
@@ -336,7 +340,7 @@ def grid_scene(f: float, full=1.0, eye_=None) -> None:
     for o in bpy.data.objects:
         if o.name.startswith("sun"):
             o.data.energy *= full
-    if full > 0.3:
+    if full > 0.045:
         look = lap.primer()
         for k in range(1, 8):
             lap.PARTS[k] = lap.black_car(k, sys.argv[1], look, None)
@@ -352,7 +356,7 @@ def grid_scene(f: float, full=1.0, eye_=None) -> None:
         land.kerbs(here)
         lap.rails(here, -160, 380)
     land.ground(here)
-    land.road(here, -300, 700, 1.0)
+    land.road(here, -300, 700, 1.0, (-70, 130), "grid")
     haze(sun, 0.0006)
     pick = np.random.default_rng(3)
     p = np.stack([pick.uniform(-95, 12, 500), pick.normal(0, 8, 500), 0.25 + 1.1 * pick.random(500) ** 2], -1)
