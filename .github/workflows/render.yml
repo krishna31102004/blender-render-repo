@@ -1,4 +1,5 @@
-# Renders what film-data/render.json asks for on twenty machines at once, then joins it with the song.
+# Renders what film-data/render.json asks for on twenty machines at once, then joins it with its sound.
+# The other twenty belong to daedalus-x (.github/workflows/render-v3.yml there): they take the shares 20 to 39 of the same list.
 name: render
 on:
   push:
@@ -7,7 +8,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: render-${{ github.run_id }}  # film A and film B may wait in one line; stop an old take by hand
+  group: render-${{ github.run_id }}
   cancel-in-progress: true
 jobs:
   share:
@@ -24,37 +25,12 @@ jobs:
         with:
           enable-cache: false
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -qq -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -qq -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 ffmpeg > /dev/null
           uv venv -q --python 3.13 blender
-          uv pip install -q --python blender/bin/python bpy==5.3.1
-      - run: blender/bin/python film-data/share.py ${{ matrix.n }} 20 out
+          uv pip install -q --python blender/bin/python bpy==5.3.1 scipy pillow OpenEXR
+      - run: blender/bin/python film-data/share.py ${{ matrix.n }} 40 out
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: frames-${{ matrix.n }}
-          path: out
-  join:
-    needs: share
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-        with:
-          enable-cache: false
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: frames-*
-          merge-multiple: true
-          path: raw
-      - run: |
-          sudo apt-get update -qq && sudo apt-get install -qq -y ffmpeg > /dev/null
-          for s in raw/*/; do n=$(basename $s); ls $s*.png | xargs -P 4 -n 6 uv run -q --no-project --with numpy --with scipy --with pillow python apps/team/cinema/finish.py done/$n; done
-          export FILM=$(python3 -c "import json;print(json.load(open('film-data/render.json')).get('film','a'))")
-          mix=mix; [ $FILM = a ] || mix=mix_$FILM
-          uv run -q --no-project --with numpy --with scipy python apps/team/cinema/$mix.py apps/team/public/sound mix.wav
-          python3 apps/team/cinema/cut.py done film.mp4 --song mix.wav
-      - uses: actions/upload-artifact@v4
-        with:
-          name: film
-          path: film.mp4
+          path: out/done
