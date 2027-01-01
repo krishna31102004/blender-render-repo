@@ -1,1 +1,1 @@
-{"film": "v3", "wide": 960, "samples": 10, "every": 1, "take": 26, "shots": ["n_line", "n_name", "n_wheel", "n_number", "n_seat", "n_door", "n_crest", "n_half", "out", "over", "down", "grid", "stop", "into", "built", "tunnel", "rage", "race_0", "race_c", "race_d", "race_e", "race_f", "race_g", "race_h", "race_i", "race_j", "wings", "crest", "paper", "hand", "alone", "click_off"]}
+{"film": "v3", "wide": 960, "samples": 10, "every": 1, "take": 27, "shots": ["rage","race_0","race_c","race_d","race_e","race_f","race_g","race_h","race_i"]}
