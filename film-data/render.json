@@ -1,1 +1,1 @@
-{"film": "v3", "wide": 640, "samples": 6, "every": 6, "take": 21}
+{"film": "v3", "wide": 640, "samples": 6, "every": 9, "first": 4, "take": 22, "shots": ["door", "out", "over", "down", "grid", "stop", "into", "names", "flight", "lights", "race_a", "race_b", "race_c", "race_d", "race_e", "race_f", "race_g", "race_h", "race_i", "race_j", "wings", "alone", "click_off"]}
