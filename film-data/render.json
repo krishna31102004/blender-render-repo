@@ -1,1 +1,1 @@
-{"film": "v3", "wide": 960, "samples": 10, "every": 6, "shots": ["n_wheel","n_door","n_crest","dive","p_open","p_close","p_lock","tunnel","race_k","race_m","race_n","race_c","race_e","race_f","race_g","race_h","race_i","race_j","wings","crest","hand"]}
+{"film": "v3", "wide": 960, "samples": 12, "every": 1, "shots": ["n_name","n_wheel","n_number","n_door","n_crest","dive","p_open","p_close","p_lock","tunnel","race_k","race_m","race_n","race_c","race_e","race_f","race_g","race_h","race_j","wings","crest","paper","hand","alone","click_off"]}
