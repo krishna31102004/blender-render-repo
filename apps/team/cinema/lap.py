@@ -618,6 +618,9 @@ def build(shot: str, f: float) -> None:
         land.crumbs(here, *near, lens_)
     land.woods(here, Vector(eye(shot, f)[0]) * SCALE, 2600 if shot != "dive" or f > 190 else 5200)
     rails(here, s0 if shot != "race_m" else 3952, s1)
+    import country
+
+    country.beside_the_road(here, s0 if shot != "race_m" else 3952, s1, lens_)
     water(shot, f)
     if shot == "race_d":
         winged(f)
@@ -633,8 +636,8 @@ def build(shot: str, f: float) -> None:
         worn.raced([bpy.data.objects.get(n) for n in PARTS[0]["body"] if n in ("body", "nose", "rearwing", "halo")], 0.55)
     gold_light(shot, f, sun)
     if shot == "race_m":  # rain in the air has no colour of its own; only towards the sun a little warmth
-        dusk.AIR["near"], dusk.AIR["far"] = (0.46, 0.38, 0.31), (0.170, 0.190, 0.215)
-    dusk.haze(sun, thick=0.00010 if shot == "race_d" else {"race_m": 0.0038}.get(shot, 0.0009) if shot != "dive" else 0.00011 + 0.0006 * float(drive3.blend(f, 136, 246)), most={"race_m": 0.97}.get(shot, 0.9))
+        dusk.AIR["near"], dusk.AIR["far"] = (0.50, 0.37, 0.26), (0.120, 0.145, 0.180)
+    dusk.haze(sun, thick=0.00010 if shot == "race_d" else {"race_m": 0.0017}.get(shot, 0.0009) if shot != "dive" else 0.00011 + 0.0006 * float(drive3.blend(f, 136, 246)), most={"race_m": 0.97}.get(shot, 0.9))
     brakes(shot, f)
     take.BESIDE |= {"sun": np.array(sun), "lights": np.array([[*(stand(shot, k, f) @ (Vector((158, 0, 33)) * SCALE)), blinks(k, f, shot)] for k in drive3.cars(shot)[1:]] or np.zeros((0, 4)))}
 
